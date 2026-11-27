@@ -19,6 +19,12 @@ if (word.length < 1 || word.length > 24) {
 if (/\s/.test(word)) {
   throw new Error(`entry must be exactly one word, got ${JSON.stringify(word)}`);
 }
+// A real word an ex would say: letters only, no punctuation, digits or
+// symbols — the judge's first criterion is "exactly one word ... a real word
+// a person would say", so anything else loses to any plain word.
+if (!/^[A-Za-z]+$/.test(word)) {
+  throw new Error(`entry must be letters only, got ${JSON.stringify(word)}`);
+}
 
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outputDir, { recursive: true });
